@@ -22,3 +22,19 @@ export const isStaff = (u: { role: Role } | null | undefined) => !!u && u.role !
 /* ---------- Libro de reclamaciones ---------- */
 export type Claim = { number: string; type: 'Reclamo' | 'Queja'; name: string; doc: string; email: string; phone: string; orderNumber: string; detail: string; requestText: string; createdAt: string; consentAt: string; status: 'Pendiente' | 'Atendido'; response: string }
 export type ClaimInput = Pick<Claim, 'type' | 'name' | 'doc' | 'email' | 'phone' | 'orderNumber' | 'detail' | 'requestText'> & { consent: boolean }
+
+/* Recomendador de descuento (APF3): respuesta de GET /analytics/descuento-sugerido */
+export type DiscountSimulationRow = {
+  pctDescuento: number; probRentableMediaModelo: number; pctOpsRentablesModelo: number; pctOpsSobreMargenMin: number
+  margenNetoGlobalPct: number; utilidadTotalSoles: number; utilidadSacrificadaSoles: number
+}
+export type DiscountSegment = { tipoCliente: string; operaciones: number; techoSeguro100OpsPct: number; techoMargenGlobalPct: number }
+export type DiscountSuggestion = {
+  estado: 'CAMPANA_VIABLE_SIN_SACRIFICAR_MARGEN' | 'ALERTA_SIN_MARGEN_PARA_CAMPANA'
+  mesAnalizado: string; operacionesAnalizadas: number; operacionesExcluidas: number; margenMinimoExigidoPct: number
+  descuentoSugeridoCampanaPct: number; rangoDescuentoSeguroPct: number[]
+  techoRegresionLogisticaPct: number; techoFormulaContablePct: number; opsDondeModeloExcedeFormula: number
+  techoDescuentoMargenGlobalPct: number; margenNetoGlobalProyectadoPct: number; margenMinOpProyectadoPct: number
+  utilidadSinDescuentoSoles: number; utilidadProyectadaSoles: number; utilidadSacrificadaSoles: number
+  simulacion: DiscountSimulationRow[]; porTipoCliente: DiscountSegment[]
+}

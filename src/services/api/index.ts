@@ -2,7 +2,7 @@ import { config } from '@/core/config'
 import { http } from '@/core/http'
 import { getSession } from '@/core/session'
 import { ok } from '@/core/result'
-import type { Claim, Client, Order, Product, Sale, Session, User } from '@/core/types'
+import type { Claim, Client, DiscountSuggestion, Order, Product, Sale, Session, User } from '@/core/types'
 import type { Services } from '../contracts'
 import { attempt } from './util'
 
@@ -45,5 +45,9 @@ export const apiServices: Services = {
     create: input => attempt(async () => ok(await http<Claim>('/claims', { method: 'POST', body: input }))),
     list: () => http<Claim[]>('/claims'),
     respond: (number, response) => attempt(async () => { await http(`/claims/${encodeURIComponent(number)}`, { method: 'PATCH', body: { response } }); return ok() }),
+  },
+  analytics: {
+    months: () => http<string[]>('/analytics/meses'),
+    suggestDiscount: (month, minMarginPct) => http<DiscountSuggestion>(`/analytics/descuento-sugerido?mes=${encodeURIComponent(month)}&margenMinimo=${minMarginPct}`),
   },
 }
