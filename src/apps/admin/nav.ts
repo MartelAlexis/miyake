@@ -16,4 +16,5 @@ export const navItems: { id: Page; label: string; icon: IconName }[] = [
   { id: 'ingresos', label: 'Ingresos almacén', icon: 'arrow-in' },
   { id: 'salidas', label: 'Salidas almacén', icon: 'arrow-out' },
   { id: 'reclamos', label: 'Libro de reclamaciones', icon: 'bell' },
+  { id: 'descuentos', label: 'Descuento sugerido', icon: 'chart' },
 ]

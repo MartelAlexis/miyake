@@ -1,4 +1,4 @@
-import type { Claim, ClaimInput, Client, Order, OrderInput, OrderStatus, Product, ProfileInput, RegisterInput, Sale, Session, User } from '@/core/types'
+import type { Claim, ClaimInput, Client, DiscountSuggestion, Order, OrderInput, OrderStatus, Product, ProfileInput, RegisterInput, Sale, Session, User } from '@/core/types'
 import type { Result } from '@/core/result'
 
 /* CONTRATOS DE LOS SERVICIOS.
@@ -52,6 +52,12 @@ export interface ClaimsService {
   respond(number: string, response: string): Promise<Result>
 }
 
+export interface AnalyticsService {
+  /** Meses con ventas históricas (AAAA-MM). */
+  months(): Promise<string[]>
+  suggestDiscount(month: string, minMarginPct: number): Promise<DiscountSuggestion>
+}
+
 export interface Services {
   auth: AuthService
   catalog: CatalogService
@@ -59,6 +65,8 @@ export interface Services {
   orders: OrdersService
   sales: SalesService
   claims: ClaimsService
+  /** Solo existe con backend (el modelo y el historial viven en el servidor). */
+  analytics?: AnalyticsService
   /** Solo existe en modo local (restablece los datos de ejemplo). */
   resetDemo?: () => Promise<void>
 }
